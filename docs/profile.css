@@ -34,3 +34,169 @@ html{overflow-x:hidden}.portrait-area{overflow:clip;padding-left:14px;padding-ri
 
 /* Square brand portrait: preserve the complete composition within the orbit. */
 .portrait{background:#071522}.portrait img{transform:none;object-position:center;object-fit:cover}
+
+/* Service cards and dated portfolio figures */
+.portrait-note a { display:inline-flex;align-items:center;gap:10px;min-height:40px;color:var(--cyan);font:600 12px monospace }
+.portrait-note a:hover { color:var(--text) }
+.portrait-area .portrait-note { margin:14px 0 0 }
+.facts strong { display:block;line-height:1.65 }
+.service-lead,.figures-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px 28px;
+}
+.service-lead { margin:20px 0 34px }
+.service-lead .section-intro { margin:0;max-width:none }
+.service-lead a,.figures-details summary {
+  color:var(--cyan);
+  font:600 12px/1.5 monospace;
+  display:inline-flex;
+  gap:12px;
+  align-items:center;
+}
+.service-lead a { min-height:40px }
+.service-lead a span { font-size:18px }
+.service-lead a:hover,.figures-details summary:hover { color:var(--text) }
+.service-cards { grid-template-columns:repeat(4,minmax(0,1fr));gap:16px }
+.service-cards article { display:flex;flex-direction:column;padding:25px }
+.service-cards .card-no { font-size:10px;letter-spacing:1.5px }
+.service-icon {
+  width:39px;
+  height:39px;
+  margin:28px 0 21px;
+  color:var(--cyan);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.service-cards p { font-size:14px;margin:12px 0 24px;line-height:1.68 }
+.provider {
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  font-weight:500;
+  color:#b5cde0;
+}
+.service-highlights {
+  --gutter:clamp(22px,2.5vw,34px);
+  padding:var(--gutter) var(--gutter) 0;
+  border:1px solid #295065;
+  border-radius:13px;
+  background:radial-gradient(ellipse at 0 0,#0d3e4c70,transparent 60%),linear-gradient(105deg,#0a1b29,#091320);
+  font-variant-numeric:tabular-nums;
+}
+.figures-heading h3 { font-size:clamp(26px,2.5vw,34px);letter-spacing:-1.1px }
+.figures-heading p { margin:0;color:#aec7db;font:12px/1.6 monospace }
+.figures {
+  display:grid;
+  grid-template-columns:1.25fr 1fr 1fr 1fr;
+  margin:32px 0;
+}
+.figures>div { display:flex;flex-direction:column;min-width:0 }
+.figures>div+div { border-left:1px solid #254053;padding-left:var(--gutter) }
+.figures dt { font-size:16px;font-weight:600;line-height:1.4 }
+.figures .period { white-space:nowrap }
+.figures dt>span { display:block;margin-top:5px;color:#a6bbd1;font-size:13px;font-weight:400 }
+.figures dd {
+  order:-1;
+  margin:0 0 12px;
+  color:var(--cyan);
+  font:600 clamp(36px,3.4vw,49px)/1.1 'Space Grotesk',sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.055em;
+  white-space:nowrap;
+}
+.figures .holdings { color:#a3f4f7 }
+.holdings small { font-size:.52em;letter-spacing:-.035em }
+.holdings small:first-child { margin-right:.18em }
+.figures-details { border-top:1px solid #254053 }
+.figures-details summary {
+  display:flex;
+  justify-content:center;
+  min-height:56px;
+  cursor:pointer;
+  list-style:none;
+}
+.figures-details summary::-webkit-details-marker { display:none }
+.figures-details summary:focus-visible { outline:2px solid var(--cyan);outline-offset:-3px;border-radius:6px }
+.figures-details .collapse-label,.figures-details[open] .expand-label { display:none }
+.figures-details[open] .collapse-label { display:inline }
+.figures-details[open] svg { transform:rotate(180deg) }
+.breakdown {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:calc(var(--gutter) * 1.35);
+  margin-top:8px;
+}
+.breakdown h4 { margin:0;font:600 19px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.45px }
+.breakdown p,.figures-note { color:#a6bbd1;font-size:13px;margin:6px 0 0;line-height:1.6 }
+.breakdown dl { margin:14px 0 10px }
+.breakdown dl>div { display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:14px;line-height:1.45 }
+.breakdown dt { color:#b8cde1 }
+.breakdown dd { flex:none;margin:0;text-align:right }
+.breakdown .total { margin-top:6px;padding-top:12px;border-top:1px solid #254053;font-weight:600 }
+.breakdown .total dd { color:#85edef }
+.figures-note { margin:22px 0 0;padding:18px 0 22px;border-top:1px solid #254053 }
+@media(max-width:1100px) {
+  .service-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .service-icon { margin:16px 0 }
+  .service-cards p { margin-bottom:18px }
+  .figures dt>span { font-size:12px }
+  .figures>div { padding-right:10px }
+  .figures>div:last-child { padding-right:0 }
+  .breakdown { gap:24px }
+}
+@media(max-width:950px) {
+  .figures { grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px }
+  .figures>div:nth-child(odd) { border-left:0;padding-left:0 }
+  .breakdown { grid-template-columns:1fr }
+  .breakdown>div+div { border-top:1px solid #254053;padding-top:22px }
+  .breakdown dl { margin-bottom:0 }
+}
+@media(max-width:620px) {
+  .service-cards { grid-template-columns:minmax(0,1fr) }
+  .service-cards article { position:relative;padding:23px }
+  .service-cards h3 { margin-top:23px }
+  .service-icon { position:absolute;right:22px;top:18px;width:34px;height:34px;margin:0 }
+  .service-lead { margin:16px 0 22px;gap:6px }
+  .service-cards p { font-size:15px }
+  .service-highlights { --gutter:19px }
+  .portrait-area .portrait-note { margin-top:10px }
+  .figures-heading { gap:6px }
+  .figures-heading p { font-size:11px }
+  .figures { margin:24px 0;row-gap:24px }
+  .figures dd { font-size:clamp(24px,6.8vw,36px);margin-bottom:7px }
+  .figures dt { font-size:14px }
+
+  .figures>div+div { padding-left:15px }
+  .figures>div:nth-child(even) { padding-right:0 }
+  .breakdown dl>div { font-size:13px }
+  .actions { flex-wrap:wrap }
+}
+@media(max-width:380px) {
+  .service-highlights { --gutter:15px }
+  .figures dd { font-size:6.65vw }
+  .figures dt { font-size:13px }
+  .figures>div+div { padding-left:10px }
+  .figures>div:nth-child(odd) { padding-right:5px }
+  .actions { gap:8px }
+  .actions .button { gap:8px;padding:13px 10px;font-size:10px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .figures dd {
+      animation:figures-enter linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+  }
+  @keyframes figures-enter {
+    from { opacity:.65;transform:translateY(6px) }
+    to { opacity:1;transform:translateY(0) }
+  }
+}
