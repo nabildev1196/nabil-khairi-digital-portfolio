@@ -199,6 +199,7 @@ html{overflow-x:hidden}.portrait-area{overflow:clip;padding-left:14px;padding-ri
 .sales-bars>div,.line-1 { --ink:var(--cyan) }
 .sales-bars>div:nth-child(2),.line-2 { --ink:var(--lilac) }
 .sales-bars>div:nth-child(3),.line-3 { --ink:var(--gold) }
+.line-4 { --ink:var(--mint) }
 .sales-bars dd { text-align:right;white-space:nowrap }
 .sales-bars dd:last-child { color:var(--ink);font-weight:600 }
 .sales-track { height:7px;background:#1d3246;border-radius:10px }
@@ -295,6 +296,8 @@ html{overflow-x:hidden}.portrait-area{overflow:clip;padding-left:14px;padding-ri
 .mix th { font-weight:500 }
 .mix :is(th,td) { padding:5px 0;white-space:nowrap }
 .mix th:first-child { text-align:left }
+.mix thead th+th { padding-left:7px }
+.mix tbody th { padding-left:16px;text-indent:-16px;white-space:normal;padding-right:5px }
 .mix thead { font-size:12px;color:var(--dim) }
 .mix tbody th::before { content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--ink) }
 .mix tfoot { border-top:1px solid var(--divider) }
