@@ -43,3 +43,106 @@ function setMotion(paused){document.body.classList.toggle('motion-paused',paused
 setMotion(motionPreference.matches);
 motionButton.addEventListener('click',()=>setMotion(!document.body.classList.contains('motion-paused')));
 motionPreference.addEventListener('change',()=>setMotion(motionPreference.matches));
+
+
+/* The tables stay readable and linked even without the interactive charts. */
+const dashboard = document.querySelector('.dashboard');
+const tablist = dashboard.querySelector('.sales-tabs');
+const tabs = Array.from(tablist.querySelectorAll('a'));
+const panels = tabs.map(tab => document.querySelector(tab.hash));
+
+function showSales(index) {
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === index));
+    tab.tabIndex = i === index ? 0 : -1;
+    panels[i].hidden = i !== index;
+  });
+}
+
+tablist.setAttribute('role', 'tablist');
+const stacked = window.matchMedia('(max-width:720px)');
+function setTabDirection() {
+  tablist.setAttribute('aria-orientation', stacked.matches ? 'vertical' : 'horizontal');
+}
+setTabDirection();
+stacked.addEventListener('change', setTabDirection);
+tabs.forEach((tab, index) => {
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', panels[index].id);
+  panels[index].setAttribute('role', 'tabpanel');
+  panels[index].setAttribute('aria-labelledby', tab.id);
+  panels[index].tabIndex = 0;
+  tab.addEventListener('click', event => {
+    event.preventDefault();
+    showSales(index);
+  });
+  tab.addEventListener('keydown', event => {
+    const last = tabs.length - 1;
+    const next = {
+      [stacked.matches ? 'ArrowUp' : 'ArrowLeft']: index === 0 ? last : index - 1,
+      [stacked.matches ? 'ArrowDown' : 'ArrowRight']: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
+      ' ': index
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showSales(next);
+    tabs[next].focus();
+  });
+});
+function selectLinkedPanel() {
+  const target = tabs.findIndex(tab => tab.hash === location.hash);
+  if (target >= 0) showSales(target);
+}
+showSales(tabs.findIndex(tab => tab.id === 'tab-general'));
+selectLinkedPanel();
+window.addEventListener('hashchange', selectLinkedPanel);
+
+// Build every arc from the same visible table cells, using integer sen for money.
+const ringgit = new Intl.NumberFormat('en-MY', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function drawMix(panel, column, caption) {
+  const rows = Array.from(panel.querySelectorAll('tbody tr'));
+  const values = rows.map(row => Number(row.cells[column].textContent.replace(/[^0-9]/g, '')));
+  const total = values.reduce((sum, value) => sum + value, 0);
+  const arcs = panel.querySelector('.chart g');
+  arcs.replaceChildren();
+  let offset = 0;
+  rows.forEach((row, index) => {
+    const value = values[index];
+    const arc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    for (const [name, attr] of Object.entries({
+      cx:120, cy:120, r:101, pathLength:total,
+      'stroke-dasharray':value + ' ' + (total - value),
+      'stroke-dashoffset':-offset
+    })) arc.setAttribute(name, String(attr));
+    arcs.append(arc);
+    offset += value;
+    row.style.setProperty('--share', value / total * 100 + '%');
+  });
+  const centre = panel.querySelector('.chart-centre');
+  const figure = document.createElement('strong');
+  const currency = document.createElement('small');
+  currency.textContent = 'RM';
+  figure.textContent = column === 1 ? String(total) : ringgit.format(total / 100);
+  centre.replaceChildren(figure, caption);
+  if (column === 2) centre.prepend(currency);
+  panel.dataset.measure = column === 1 ? 'count' : 'amount';
+  return values;
+}
+const general = document.getElementById('sales-general');
+const measures = general.querySelectorAll('.mix-switch button');
+function selectMeasure(index) {
+  measures.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+  const amounts = drawMix(general, index + 1, index === 0 ? 'Policies issued' : 'Contributions');
+  const total = amounts.reduce((sum, value) => sum + value, 0);
+  const largest = Math.max(...amounts);
+  const line = general.querySelectorAll('tbody th')[amounts.indexOf(largest)].textContent;
+  const percent = Number((100 * largest / total).toFixed(1));
+  general.querySelector('.detail-note').textContent = line + ' accounted for ' + percent +
+    (index === 0 ? '% of policies issued.' : '% of contributions.');
+}
+measures.forEach((button, i) => button.addEventListener('click', () => selectMeasure(i)));
+selectMeasure(0);
+drawMix(document.getElementById('sales-trust'), 2, 'Year-to-date sales');
+dashboard.classList.add('is-ready');
