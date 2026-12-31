@@ -162,7 +162,7 @@ export const projects: Project[] = [
 export const professionalExperiences = [
   {
     title: "Administrative Officer",
-    company: "Jameel Education Foundation UK-USIM Scholarship Programme",
+    company: "University scholarship programme",
     duration: "2022 – Present",
     type: "Full-time",
     points: [
@@ -174,7 +174,7 @@ export const professionalExperiences = [
   },
   {
     title: "Unit Trust Consultant & Private Retirement Scheme Consultant",
-    company: "Public Mutual Berhad",
+    company: "Unit trusts and retirement planning",
     duration: "Jan 2026 – Present",
     type: "Freelance",
     points: [
@@ -186,7 +186,7 @@ export const professionalExperiences = [
   },
   {
     title: "Manager",
-    company: "Dental Klub Sdn Bhd",
+    company: "Dental clinic",
     duration: "Oct 2021 – Oct 2024",
     location: "Kajang, Selangor",
     type: "Full-time, On-site",
